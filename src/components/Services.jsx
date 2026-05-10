@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiCode, FiSmartphone, FiCpu, FiCloud, FiDatabase, FiShield, FiZap } from 'react-icons/fi';
-import styles from './Services.module.css';
 
 const servicesList = [
   {
@@ -42,7 +41,11 @@ const servicesList = [
   {
     title: 'UI/UX Design',
     description: 'Premium, user-centric interfaces that blend aesthetics with intuitive functionality.',
-    icon: <div className={styles.customIcon} />
+    icon: (
+      <div className="w-8 h-8 border-2 border-current rounded-full relative">
+        <div className="absolute top-1/2 left-1/2 w-3 h-3 bg-current rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      </div>
+    )
   }
 ];
 
@@ -63,23 +66,23 @@ const itemVariants = {
 
 const Services = () => {
   return (
-    <section id="services" className={styles.servicesSection}>
-      <div className={styles.container}>
-        <div className={styles.header}>
+    <section className="section-padding relative z-10">
+      <div className="container">
+        <div className="text-center mb-20">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={styles.title}
+            className="text-4xl md:text-5xl lg:text-6xl text-white mb-4"
           >
-            Core <span className="gradient-text">Services</span>
+            Core <span className="gradient-text-accent">Services</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className={styles.subtitle}
+            className="text-text-secondary text-lg max-w-2xl mx-auto"
           >
             End-to-end technological capabilities to propel your business forward.
           </motion.p>
@@ -90,13 +93,13 @@ const Services = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className={styles.grid}
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 [perspective:1000px]"
         >
           {servicesList.map((service, index) => (
             <motion.div 
               key={index} 
               variants={itemVariants}
-              className={`${styles.card} glass-card glow-border`}
+              className="glass-card glow-border p-10 flex flex-col gap-6 cursor-pointer [transform-style:preserve-3d] group"
               whileHover={{ 
                 y: -10, 
                 rotateX: 5, 
@@ -104,11 +107,11 @@ const Services = () => {
                 transition: { duration: 0.3 }
               }}
             >
-              <div className={styles.iconContainer}>
+              <div className="w-16 h-16 bg-accent-blue/10 rounded-xl flex items-center justify-center text-accent-cyan shadow-[inset_0_0_20px_rgba(0,207,255,0.2)] border border-accent-cyan/20 transition-all duration-300 group-hover:bg-accent-cyan/20 group-hover:shadow-[0_0_20px_rgba(0,207,255,0.4)] group-hover:[transform:translateZ(20px)]">
                 {service.icon}
               </div>
-              <h3 className={styles.cardTitle}>{service.title}</h3>
-              <p className={styles.cardDesc}>{service.description}</p>
+              <h3 className="text-xl font-semibold text-white transition-all duration-300 group-hover:[transform:translateZ(30px)] group-hover:text-accent-blue">{service.title}</h3>
+              <p className="text-text-secondary leading-relaxed text-sm transition-all duration-300 group-hover:[transform:translateZ(10px)]">{service.description}</p>
             </motion.div>
           ))}
         </motion.div>

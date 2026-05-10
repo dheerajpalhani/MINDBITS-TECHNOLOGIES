@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiActivity, FiBriefcase, FiShoppingCart, FiTruck, FiBookOpen, FiShield } from 'react-icons/fi';
-import styles from './Industries.module.css';
 
 const industries = [
   { name: 'Finance & Fintech', icon: <FiBriefcase size={28} /> },
@@ -16,18 +15,18 @@ const Industries = () => {
   return (
     <section id="industries" className="section-padding">
       <div className="container">
-        <div className={styles.header}>
+        <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={styles.title}
+            className="text-4xl md:text-5xl lg:text-6xl text-white"
           >
             Industries We <span className="gradient-text-accent">Transform</span>
           </motion.h2>
         </div>
 
-        <div className={styles.grid}>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
           {industries.map((ind, i) => (
             <motion.div 
               key={i}
@@ -35,10 +34,12 @@ const Industries = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: i * 0.1 }}
-              className={`${styles.card} glass-card glow-border`}
+              className="glass-card glow-border p-10 flex flex-col items-center text-center gap-6 cursor-pointer bg-white/5 group"
             >
-              <div className={styles.iconWrapper}>{ind.icon}</div>
-              <h3 className={styles.cardTitle}>{ind.name}</h3>
+              <div className="w-16 h-16 rounded-2xl bg-accent-blue/10 flex items-center justify-center text-accent-cyan transition-all duration-300 group-hover:bg-accent-cyan/15 group-hover:-translate-y-1 group-hover:shadow-[0_10px_25px_rgba(0,229,255,0.2)]">
+                {ind.icon}
+              </div>
+              <h3 className="text-xl font-medium text-white">{ind.name}</h3>
             </motion.div>
           ))}
         </div>

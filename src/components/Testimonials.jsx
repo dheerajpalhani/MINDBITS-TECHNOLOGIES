@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiStar } from 'react-icons/fi';
-import styles from './Testimonials.module.css';
 
 const testimonials = [
   {
@@ -25,18 +24,18 @@ const Testimonials = () => {
   return (
     <section className="section-padding">
       <div className="container">
-        <div className={styles.header}>
+        <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={styles.title}
+            className="text-4xl md:text-5xl lg:text-6xl text-white font-bold"
           >
             Client <span className="gradient-text-accent">Endorsements</span>
           </motion.h2>
         </div>
 
-        <div className={styles.grid}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((test, idx) => (
             <motion.div 
               key={idx}
@@ -44,17 +43,17 @@ const Testimonials = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: idx * 0.15 }}
-              className={`${styles.card} glass-card`}
+              className="p-10 flex flex-col gap-6 h-full glass-card"
             >
-              <div className={styles.stars}>
-                {[1, 2, 3, 4, 5].map(star => <FiStar key={star} className={styles.starIcon} />)}
+              <div className="flex gap-2 text-[#ffbb00]">
+                {[1, 2, 3, 4, 5].map(star => <FiStar key={star} className="fill-current" />)}
               </div>
-              <p className={styles.quote}>"{test.quote}"</p>
-              <div className={styles.authorInfo}>
-                <div className={styles.avatar}></div>
+              <p className="text-white text-lg leading-relaxed italic flex-grow">"{test.quote}"</p>
+              <div className="flex items-center gap-4 mt-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent-blue to-accent-cyan border-2 border-white/20 shrink-0"></div>
                 <div>
-                  <h4 className={styles.author}>{test.author}</h4>
-                  <p className={styles.role}>{test.role}</p>
+                  <h4 className="text-white font-semibold text-lg">{test.author}</h4>
+                  <p className="text-text-secondary text-sm">{test.role}</p>
                 </div>
               </div>
             </motion.div>

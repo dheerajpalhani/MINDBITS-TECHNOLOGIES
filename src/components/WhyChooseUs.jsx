@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiTarget, FiAward, FiUsers, FiClock } from 'react-icons/fi';
-import styles from './WhyChooseUs.module.css';
 
 const reasons = [
   {
@@ -29,25 +28,26 @@ const reasons = [
 const WhyChooseUs = () => {
   return (
     <section className="section-padding">
-      <div className={`container ${styles.wrapper}`}>
+      <div className="container grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          className={styles.content}
         >
-          <h2 className={styles.title}>Why Choose <span className="gradient-text-accent">MINDBITS</span></h2>
-          <p className={styles.subtitle}>
+          <h2 className="text-4xl md:text-5xl font-space font-bold mb-6 text-white">Why Choose <span className="gradient-text-accent">MINDBITS</span></h2>
+          <p className="text-text-secondary text-lg mb-12 max-w-[90%] leading-relaxed">
             We do not just write code. We engineer digital assets that provide measurable competitive advantages.
           </p>
           
-          <div className={styles.reasonsGrid}>
+          <div className="flex flex-col gap-8">
             {reasons.map((reason, idx) => (
-              <div key={idx} className={styles.reasonCard}>
-                <div className={styles.iconBox}>{reason.icon}</div>
+              <div key={idx} className="flex gap-6 items-start">
+                <div className="w-[50px] h-[50px] rounded-xl bg-accent-blue/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan shrink-0">
+                  {reason.icon}
+                </div>
                 <div>
-                  <h4 className={styles.reasonTitle}>{reason.title}</h4>
-                  <p className={styles.reasonDesc}>{reason.desc}</p>
+                  <h4 className="text-xl text-white font-semibold mb-2">{reason.title}</h4>
+                  <p className="text-text-secondary text-base leading-relaxed">{reason.desc}</p>
                 </div>
               </div>
             ))}
@@ -58,16 +58,15 @@ const WhyChooseUs = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
-          className={styles.visual}
+          className="relative w-full aspect-square"
         >
-          <div className={`${styles.glassPanel} glass-card glow-border`}>
-            {/* Visual element representing a complex system or metrics */}
-            <div className={styles.abstractGraphic}>
-              <div className={styles.circle1}></div>
-              <div className={styles.circle2}></div>
-              <div className={styles.line1}></div>
-              <div className={styles.line2}></div>
-              <img src="/digital_transformation.png" alt="Digital Transformation" className={styles.graphicImage} />
+          <div className="w-full h-full relative overflow-hidden flex items-center justify-center glass-card glow-border">
+            <div className="w-full h-full relative">
+              {/* Animated Circles */}
+              <div className="absolute top-[20%] left-[20%] w-[60%] h-[60%] rounded-full border border-accent-cyan/30 border-t-transparent animate-[spin_20s_linear_infinite]"></div>
+              <div className="absolute top-[10%] left-[10%] w-[80%] h-[80%] rounded-full border border-accent-cyan/30 border-b-transparent animate-[spin_30s_linear_infinite_reverse]"></div>
+              
+              <img src="/digital_transformation.png" alt="Digital Transformation" className="w-full h-full object-cover opacity-70 mix-blend-luminosity" />
             </div>
           </div>
         </motion.div>
